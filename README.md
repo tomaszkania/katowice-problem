@@ -4,11 +4,9 @@
 
 [Read the paper (PDF)](paper/katowice-reduced-products.pdf) · [LaTeX source](paper/katowice-reduced-products.tex) · [Lean proofs](#lean-proofs)
 
-Can one recover the cardinality of an infinite set $I$ from the quotient
+This repository contains the paper and Lean 4 proofs of two special cases of the Boolean algebra theorem.
 
-$$
-Q_I = \ell_\infty(I)/c_0(I)\,?
-$$
+Can we recover the size of an infinite set $I$ from the quotient $Q_I = \ell_\infty(I)/c_0(I)$?
 
 As a ring, $Q_I$ remembers $|I|$ through its idempotents. They form the Boolean algebra $\mathcal P(I)/\mathrm{fin}$. The paper asks what happens when the scalars are replaced by a family of algebras, and how much can be recovered from the Banach space structure alone.
 
@@ -16,7 +14,7 @@ As a ring, $Q_I$ remembers $|I|$ through its idempotents. They form the Boolean 
 
 - **Boolean algebras, §3.** A self-contained adaptation of [V. de Oliveira Rodrigues’s separation argument](https://topologybyexample.com/lean/Theorems/Katowice.html) proves the classical Katowice theorem and extends it to reduced products with $\sigma$-linked factors on the smaller side. A separate argument treats power set factors of arbitrary size.
 - **Banach algebras, §§4–5.** Lifting central idempotents recovers the index cardinal for separable unital Banach algebras and other classes in Theorem 1.1. For ultraprime normed algebras the proof uses direct summands of the ring.
-- **Banach spaces, §§6–7.** For uncountable $\lambda$, a complemented isomorphic embedding of $Q_\lambda$ into $Q_\omega$ forces $\mathfrak b=\aleph_1$ and $\lambda\leqslant\mathfrak d$. Every bounded linear isomorphism from $Q_\lambda$ onto $Q_\omega$ has distortion at least $3$. For positive operators the lower bound is $2+\sqrt{5}$.
+- **Banach spaces, §§6–7.** For uncountable $\lambda$, a complemented isomorphic embedding of $Q_\lambda$ into $Q_\omega$ forces $\mathfrak b=\aleph_1$ and $\lambda\leqslant\mathfrak d$. Every bounded linear isomorphism from $Q_\lambda$ onto $Q_\omega$ has distortion at least $3$. For positive isomorphisms the lower bound is $2+\sqrt{5}$.
 
 **Question 8.2 remains open in the paper.** Does ZFC rule out a bounded linear isomorphism between $Q_\omega$ and $Q_{\omega_1}$?
 
