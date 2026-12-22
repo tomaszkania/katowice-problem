@@ -1,0 +1,988 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{a4wide}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,mathtools,enumitem}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,url}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,
+ pdftitle={The Katowice problem for reduced products of Banach algebras and Banach spaces},
+ pdfauthor={Tomasz Kania}]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.2em}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=2.2em,topsep=4pt,itemsep=2pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\B}{\mathcal B}
+\newcommand{\K}{\mathcal K}
+\newcommand{\A}{\mathfrak A}
+\newcommand{\E}{\mathfrak E}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\Z}{\mathsf Z}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\as}{\sqsubseteq}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\cnt}{\mathfrak c}
+\newcommand{\scal}{\mathbb K}
+\title[The Katowice problem for reduced products]{The Katowice problem for reduced products\\ of Banach algebras and Banach spaces}
+\author[T.~Kania]{Tomasz Kania}
+\address[T.~Kania]{Institute of Mathematics and Computer Science\\
+Jagiellonian University,\newline
+\mbox{{\L}ojasiewicza~6}, 30-348 Krak\'{o}w, Poland}
+\email{tomasz.marcin.kania@gmail.com}
+\date{}
+\subjclass[2020]{Primary 46H10, 46E15, 03E05; Secondary 06E05, 46L05, 46M07, 54D40}
+\keywords{Katowice problem, reduced product, central idempotent, Banach algebra, Stone--\v{C}ech remainder, linear isomorphism}
+\thanks{The author acknowledges support from the National Science Centre, Poland, under grant SONATA BIS 13, 2023/50/E/ST1/00067.}
+\begin{document}
+\begin{abstract}
+We prove that the ring $\ell_\infty(\kappa,A)/c_0(\kappa,A)$ determines the infinite cardinal $\kappa$ for every separable unital Banach algebra $A$, every unital Banach algebra whose central idempotents form a uniformly bounded power set algebra, and every ultraprime normed algebra. The proof extends the solution of the Katowice problem to Boolean reduced products and allows the coefficients to vary. Write $Q_\lambda=\ell_\infty(\lambda)/c_0(\lambda)$. For uncountable $\lambda$, an isomorphic embedding of $Q_\lambda$ into a reduced product of separable Banach spaces over $\omega$ yields a $Q$-set of size $\lambda$. A complemented embedding into $Q_\omega$ forces $\mathfrak b=\aleph_1$ and $\lambda\leqslant\mathfrak d$. Every bounded linear isomorphism of $Q_\lambda$ onto $Q_\omega$ has distortion at least $3$, and at least $2+\sqrt5$ if positive.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Does the ring $\ell_\infty(I)/c_0(I)$ determine the cardinality of the infinite set $I$? Its idempotents form the Boolean algebra $\Pow(I)/\fin$, whose Stone space is the remainder $I^*=\beta I\setminus I$ of the discrete space $I$. Thus a positive answer follows as soon as $I^*$ determines $|I|$. What remains of this conclusion if we retain only the Banach space structure?
+
+M.~Turza\'nski posed the topological question in the 1970s. Frankiewicz \cite{F} and Balcar and Frankiewicz \cite{BF} reduced it to the pair $\omega,\omega_1$, the \emph{Katowice problem} \cite{CDHV,Hart}. V.~de~Oliveira~Rodrigues \cite{Rod} settled this case in $\mathsf{ZFC}$. Section~\ref{sec:bool} adapts his separation argument to products of Boolean algebras. Taking two-element factors gives a full proof of the classical result, equation~\eqref{eq:scalar}.
+
+For a family of normed spaces $(X_i)_{i\in I}$ and a single normed space $X$, write
+\[
+ \Q_I(X_i)=\ell_\infty(I,X_i)/c_0(I,X_i),
+ \qquad \Q_I(X)=\ell_\infty(I,X)/c_0(I,X)
+\]
+for the reduced product and its constant-coefficient case. We take bounded families modulo those vanishing at infinity and multiply coordinatewise for algebras. Put $Q_I=\Q_I(\scal)$, where $\scal$ is $\mathbb R$ or $\mathbb C$. For $I=\omega$ the constant case gives the asymptotic sequence algebra of \cite{DH}. In the study of corona rigidity \cite{FGVV} one asks how isomorphisms act. Here we ask when they can exist between products with different numbers of factors.
+
+A family of non-zero elements of a Boolean algebra is \emph{linked} if any two have non-zero meet. The algebra is $\sigma$-\emph{linked} if countably many linked families cover its non-zero elements.
+
+Our first result recovers the index cardinal from the ring structure. For unital algebras we use the Boolean algebra of central idempotents. In the absence of a unit, direct summands of the ring can serve the same purpose.
+
+\begin{theorem}\label{thm:ring}
+Let $\kappa,\lambda$ be infinite cardinals. Suppose that the families $(A_i)_{i<\kappa}$ and $(B_j)_{j<\lambda}$ of non-zero algebras satisfy one of the following conditions in common.
+\begin{enumerate}
+\item The algebras are unital Banach algebras and each Boolean algebra of central idempotents is $\sigma$-linked.
+\item The algebras are unital Banach algebras, their Boolean algebras of central idempotents are isomorphic to power set algebras, and the norms of the central idempotents are uniformly bounded over each family.
+\item The algebras are ultraprime normed algebras with a common positive constant in~\eqref{eq:ultraprime}.
+\end{enumerate}
+If $\Q_\kappa(A_i)$ and $\Q_\lambda(B_j)$ are isomorphic as rings, then $\kappa=\lambda$.
+\end{theorem}
+
+We assume neither continuity nor linearity of ring isomorphisms. Units have norm one. In~(i) only the smaller side needs the linkedness hypothesis. Distinct central idempotents have distance at least one, so every separable unital Banach algebra qualifies, even when their norms are unbounded. Part~(ii) gives, for arbitrary non-empty sets $M,N$,
+\[
+  \Q_\kappa(\ell_\infty(M))\cong\Q_\lambda(\ell_\infty(N))
+  \quad\Longrightarrow\quad \kappa=\lambda .
+\]
+Part~(iii) applies to prime $C^*$-algebras and to operator algebras containing all finite-rank operators, including $\K(X)$ for every non-zero Banach space $X$.
+
+Here is the Boolean result underlying the first two assertions. For a family $(D_i)_{i\in I}$ of Boolean algebras, $\prod_{i\in I}D_i/\fin$ denotes the quotient of the product by the ideal of those $a$ whose support $\supp a=\{i:a(i)\ne0\}$ is finite. All Boolean factors in our statements are non-trivial.
+
+\begin{theorem}\label{thm:boolean}
+Let $\kappa$ and $\lambda$ be infinite cardinals, and suppose that
+\[
+ \prod_{i<\kappa}D_i\big/\fin\cong\prod_{j<\lambda}E_j\big/\fin .
+\]
+Then $\kappa=\lambda$ in each of the following cases.
+\begin{enumerate}
+\item All the factors are $\sigma$-linked.
+\item All the factors are power set algebras.
+\end{enumerate}
+\end{theorem}
+
+In~(i) only the smaller side needs to have $\sigma$-linked factors. The singletons in $\Pow(\omega_1)$ show why (ii) requires a separate argument. We select entire coordinates on the smaller side (Proposition~\ref{prop:repeat}). Remark~\ref{rem:theta} treats ideals of supports of size less than a regular cardinal.
+
+We turn next to Banach spaces. A \emph{$Q$-set} is a set of reals every subset of which is relatively $F_\sigma$. A bounded linear map between reduced products \emph{lifts} if it is induced by a bounded linear map between their respective $\ell_\infty$-sums.
+
+\begin{theorem}\label{thm:linear}
+Let $X_i$ $(i<\kappa)$ and $Y_j$ $(j<\lambda)$ be non-zero Banach spaces, where $\kappa<\lambda$ are infinite and $\operatorname{dens} X_i\leqslant\kappa$. Put $X=\Q_\kappa(X_i)$ and $Y=\Q_\lambda(Y_j)$.
+\begin{enumerate}
+\item If $\kappa=\omega$ and $Y$ embeds isomorphically into $X$, there is a $Q$-set of cardinality $\lambda$.
+\item If $T$ is a bounded linear isomorphism between $X$ and $Y$, in either direction, then
+\[
+ \norm{T-L-W}\geqslant\frac{1}{\norm{T^{-1}}}
+\]
+for every bounded linear map $L$ which lifts and every weakly compact operator $W$ in the same direction.
+\end{enumerate}
+\end{theorem}
+
+Part~(i) applies even in some models with $2^{\aleph_0}=2^{\aleph_1}$ (Corollary~\ref{cor:cohen}). Part~(ii) holds in $\mathsf{ZFC}$ for arbitrary distortion. Even $Q_\omega$ has automorphisms which do not lift \cite{KR}.
+
+Write $f\leqslant^* g$ for $f,g\in\omega^\omega$ if $f(n)\leqslant g(n)$ for all but finitely many $n$. The bounding number $\mathfrak b$ is the least size of an unbounded family for this relation, and the dominating number $\mathfrak d$ is the least size of a cofinal family.
+
+\begin{theorem}\label{thm:complemented}
+Let $\lambda$ be uncountable. If $Q_\lambda$ embeds isomorphically as a complemented subspace of $Q_\omega$, then
+\[
+ \mathfrak b=\aleph_1\qquad\text{and}\qquad \lambda\leqslant\mathfrak d .
+\]
+\end{theorem}
+
+Thus $\mathfrak b>\aleph_1$ rules out isomorphisms of any distortion. A two-sided inverse gives a further obstruction in $\mathsf{ZFC}$.
+
+\begin{theorem}\label{thm:distance}
+Let $\lambda$ be any uncountable cardinal. Over the real or complex scalars, every bounded linear isomorphism
+\[
+ T\colon \ell_\infty(\lambda)/c_0(\lambda)\longrightarrow\ell_\infty/c_0
+\]
+onto the indicated space satisfies $\norm{T}\norm{T^{-1}}\geqslant3$.
+\end{theorem}
+
+The Amir--Cambern theorem \cite{A,C} gives the bound $2$ since the remainders are not homeomorphic. To obtain $3$ we exploit the fact that a row and a column meet in a single point. This yields a measure estimate for every complemented embedding (Lemma~\ref{lem:rowtest}). We then use the two-sided inverse to separate the column measures. For positive $T$ the bound improves to $2+\sqrt5$ (Corollary~\ref{cor:positive}). We do not know whether $\mathsf{ZFC}$ excludes all such linear isomorphisms without a bound on the distortion.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Reduced products of normed spaces}\label{subsec:norm}
+Let $I$ be an infinite set and let $(X_i)_{i\in I}$ be a family of normed spaces over $\scal$. We give the space $\ell_\infty(I,X_i)$ of bounded families $x=(x_i)_{i\in I}$ the supremum norm. Its closed subspace $c_0(I,X_i)$ consists of those $x$ for which $\{i:\norm{x_i}\geqslant\varepsilon\}$ is finite for every $\varepsilon>0$. The norm of the class of $x$ in $\Q_I(X_i)$ is
+\begin{equation}\label{eq:qnorm}
+ \norm{[x]}=\inf_{F\subseteq I\text{ finite}}\ \sup_{i\notin F}\norm{x_i}.
+\end{equation}
+Indeed, deleting finitely many coordinates leaves the class unchanged. Conversely, given $z\in c_0(I,X_i)$ and $\varepsilon>0$, we have $\norm{x_i}\leqslant\norm{x-z}_\infty+\varepsilon$ off a finite set.
+
+If every $X_i$ is non-zero, choose a unit vector $u_i\in X_i$. By~\eqref{eq:qnorm}, the map $[(a_i)]\mapsto[(a_i u_i)]$ embeds $Q_I$ isometrically into $\Q_I(X_i)$. Partition $I$ into $|I|$ infinite sets. Functions constant on each part give the first of the two isometric embeddings
+\begin{equation}\label{eq:copies}
+ \ell_\infty(I)\lhook\joinrel\longrightarrow Q_I
+ \lhook\joinrel\longrightarrow\Q_I(X_i).
+\end{equation}
+
+For reduced products $X$ and $Y$, denote the quotient maps from the corresponding $\ell_\infty$-sums by $\pi_X$ and $\pi_Y$. A \emph{lifting} of a bounded linear operator $L\colon X\to Y$ is a bounded linear operator $\widetilde L$ between these sums such that $\pi_Y\widetilde L=L\pi_X$. The \emph{distortion} of an isomorphism $T$ of Banach spaces is $\norm{T}\norm{T^{-1}}$.
+
+\subsection{Boolean algebras and central idempotents}\label{subsec:intervals}
+We identify cardinals with initial ordinals. We call an element of a product of Boolean algebras \emph{small} if its support is finite. In the product of the $D_i$ we write
+\[
+ a\as b\quad\Longleftrightarrow\quad
+ \{i\in I:a(i)\not\leqslant b(i)\}\text{ is finite}.
+\]
+Thus $a\as b$ means $[a]\leqslant[b]$ in $\prod_{i\in I}D_i/\fin$. The element $\one_S$ is $1$ on $S\subseteq I$ and $0$ elsewhere. We write $u\setminus v=u\wedge\neg v$.
+
+For $d$ in a Boolean algebra $D$, let $D\restriction d=\{b\in D:b\leqslant d\}$, with unit $d$. Taking intervals commutes with forming reduced products. More precisely, for $[a]\ne0$,
+\begin{equation}\label{eq:interval}
+ \Bigl(\prod_{i\in I}D_i\big/\fin\Bigr)\restriction [a]
+ \cong \prod_{i\in\supp a}(D_i\restriction a(i))\big/\fin.
+\end{equation}
+Meet a representative with $a$ and restrict it to $\supp a$. Extension by zero gives the inverse. Both hypotheses on the factors in Theorem~\ref{thm:boolean} pass to non-zero intervals. A Boolean algebra with a countable order-dense set $\Delta$ is $\sigma$-linked. Indeed, group the non-zero elements according to a non-zero member of $\Delta$ which they dominate.
+
+For a unital algebra $A$ the central idempotents form a Boolean algebra $\Z(A)$ with
+\[
+ p\leqslant q\ \Longleftrightarrow\ pq=p,\qquad
+ p\wedge q=pq,\qquad p\vee q=p+q-pq,\qquad \neg p=1-p .
+\]
+A ring isomorphism preserves all these operations. In a normed algebra any commuting idempotents $p,q$ satisfy $(p-q)^3=p-q$. Consequently $\norm{p-q}\geqslant1$ if $p\ne q$.
+
+A non-zero normed algebra $A$ is \emph{ultraprime} in the sense of Mathieu \cite{M1} if there is a constant $c>0$ such that
+\begin{equation}\label{eq:ultraprime}
+ \sup_{\norm{x}\leqslant1}\norm{axb}\geqslant c\norm{a}\norm{b}\qquad(a,b\in A).
+\end{equation}
+This condition will allow us to recover the Boolean algebra of supports even when $A$ has no unit.
+
+\subsection{Stone--\v{C}ech remainders}\label{subsec:stone}
+Let $X=\bigsqcup_{i\in I}K_i$ be a topological sum of non-empty compact Hausdorff spaces. Its remainder $X^*=\beta X\setminus X$ is closed in $\beta X$ since $X$ is locally compact. We have isometric algebra isomorphisms
+\begin{equation}\label{eq:remainder}
+ \Q_I(C(K_i))\cong C_b(X)/C_0(X)\cong C(X^*).
+\end{equation}
+Indeed, a compact subset of $X$ meets only finitely many summands, so $f\in C_b(X)$ vanishes at infinity precisely when $(f|_{K_i})_{i\in I}$ belongs to $c_0(I,C(K_i))$. The second isomorphism sends $[f]$ to $\widehat f|_{X^*}$, where $\widehat f$ is the continuous extension to $\beta X$. The kernel of restriction to $X^*$ corresponds to $C_0(X)$, and each continuous function on $X^*$ has a norm-preserving extension to $\beta X$. For complex scalars, extend the real and imaginary parts separately and retract radially onto the closed disc of the required radius.
+
+Taking singletons for the $K_i$ gives $Q_I\cong C(I^*)$. We identify $I^*$ with the free ultrafilters on the discrete set $I$. For $H\subseteq I$ put
+\[
+ H^*=\{\mathcal U\in I^*:H\in\mathcal U\},
+ \qquad \chi_H=\mathbf 1_{H^*}\in C(I^*).
+\]
+Thus $[\one_H]$ corresponds to $\chi_H$. The sets $H^*$ form a clopen base closed under finite unions, so every clopen set is of this form by compactness. Since $H^*=\varnothing$ exactly when $H$ is finite, $[H]\mapsto H^*$ identifies $\Pow(I)/\fin$ with the clopen algebra of $I^*$. We shall also use the fact that in a zero-dimensional compact Hausdorff space every open neighbourhood of a closed set contains a clopen neighbourhood of that set. A finite subcover by clopen sets suffices.
+
+\section{Reduced products of Boolean algebras}\label{sec:bool}
+
+\subsection{Reduction to \texorpdfstring{$\omega$ and $\omega_1$}{the first two infinite cardinals}}\label{subsec:reduction}
+We give the reduction of Frankiewicz \cite{F} in a form also applicable to Section~\ref{sec:lift}. Consider an isomorphism as in Theorem~\ref{thm:boolean} with $\kappa<\lambda$. In case~(i) we allow arbitrary factors on the larger side. In either case choose a counterexample with $\kappa$ least. For each $\xi<\kappa$ let $[e_\xi]$ be the image of $[\one_\xi]$. Then $|\supp e_\xi|<\kappa$. This is clear for finite $\xi$. For infinite $\xi$ a support of size at least $\kappa$ would contradict minimality on comparing the intervals in~\eqref{eq:interval}. The set
+\[
+ S=\lambda\setminus\bigcup_{\xi<\kappa}\supp e_\xi
+\]
+has size $\lambda$, since the union has size at most $\kappa$, even for singular $\kappa$. If $[a]$ corresponds to $[\one_S]$, then $\supp a\cap\xi$ is finite for every $\xi<\kappa$. Consequently $\supp a$ is countable, and it is infinite as $[a]\ne0$. Taking intervals, and then restricting $S$ to a subset of size $\aleph_1$, reduces the problem to index sets $\omega$ and $\omega_1$.
+
+\subsection{Rows and columns}
+There is no assumption on the factors on the larger side.
+
+\begin{theorem}\label{thm:core}
+Let $(D_j)_{j<\omega_1}$ be arbitrary non-trivial Boolean algebras, and let $(E_x)_{x<\omega}$ be $\sigma$-linked Boolean algebras. Then
+\[
+ \prod_{j<\omega_1}D_j\big/\fin\not\cong\prod_{x<\omega}E_x\big/\fin .
+\]
+\end{theorem}
+
+Put $J=\omega\times\omega_1$, $\A=\prod_{j\in J}D_j$ after reindexing, and $\E=\prod_{x<\omega}E_x$. Assume that $\Phi\colon\A/\fin\to\E/\fin$ is an isomorphism. We say that $a\in\A$ and $e\in\E$ correspond if $\Phi([a])=[e]$. Below, \emph{eventually} in $\alpha$ means for all sufficiently large $\alpha<\omega_1$. In particular, countably many eventual conditions hold simultaneously eventually.
+
+Consider the rows $R_n=\{n\}\times\omega_1$, the columns $C_\alpha=\omega\times\{\alpha\}$ and the strips $I_\alpha=\omega\times\alpha$. Write $r_n,y_\alpha,b_\alpha$ for representatives in $\E$ corresponding to their indicators. We shall use the following elementary observation twice. Given pairwise disjoint classes $[a_k]$ indexed by $k<\omega$, we can arrange that their representatives are pointwise disjoint and $a_k(x)=0$ for $x<k$. Indeed, for $x\geqslant k$ replace the original $a_k(x)$ by
+\[
+ a_k(x)\setminus\bigvee_{l<k} a_l(x)
+\]
+and put it equal to zero elsewhere. Each class is unchanged. We do this for the rows. We shall not need the rows to cover each coordinate.
+
+An element $e\in\E$ whose meet with each $r_n$ is small corresponds to an element with finitely many non-zero coordinates in each row. Its support on the $J$ side is therefore countable and lies in some $I_\delta$. In particular,
+\begin{equation}\label{eq:rows}
+ \bigl(\forall n<\omega,\ e\wedge r_n\text{ is small}\bigr)
+ \quad\Longrightarrow\quad e\as b_\alpha\text{ eventually}.
+\end{equation}
+This applies to each $y_\beta$. Each column is non-zero in the quotient. Also, $r_n\setminus b_\alpha$ has infinite support for every $n,\alpha$.
+
+\begin{lemma}\label{lem:dom}
+Put $m_\alpha(n)=\min\{x:r_n(x)\not\leqslant b_\alpha(x)\}$. For each $h\colon\omega\to\omega$, the set $\{n:m_\alpha(n)\leqslant h(n)\}$ is finite eventually.
+\end{lemma}
+\begin{proof}
+Set $e(x)=\bigvee\{r_n(x):n\leqslant x\leqslant h(n)\}$. The disjointness of the rows implies that $e\wedge r_n$ is supported on $[n,h(n)]$. By~\eqref{eq:rows}, eventually $P_\alpha=\{x:e(x)\not\leqslant b_\alpha(x)\}$ is finite. If $x=m_\alpha(n)\leqslant h(n)$, then $n\leqslant x$ and $x\in P_\alpha$, so only finitely many $n$ are possible.
+\end{proof}
+
+\subsection{A test for a fixed representative}
+The next construction makes two choices in each of many rows. The first choice will have a very large coordinate. The second will have a smaller coordinate and will record what any fixed upper bound of the first choices must contain.
+
+For each $\alpha$, choose strictly increasing coordinates $x(n,\alpha)$ $(n<\omega)$ such that
+\begin{align}
+ u_{n,\alpha}&=r_n(x(n,\alpha))\setminus b_\alpha(x(n,\alpha))\ne0,\label{eq:pick}\\
+ x(n,\alpha)&>m_\alpha(y)\quad\text{whenever }y_\alpha(y)\wedge r_n(y)\ne0.\label{eq:far}
+\end{align}
+This is possible, since the set of $y$ in~\eqref{eq:far} is finite and the available coordinates in~\eqref{eq:pick} are unbounded. Here $m_\alpha$ is deliberately evaluated at the coordinate $y$. Let $q_\alpha$ equal $u_{n,\alpha}$ at $x(n,\alpha)$ and zero elsewhere. It meets each row in at most one coordinate and is disjoint from $b_\alpha$.
+
+Cover the non-zero elements of each $E_x$ by countably many linked families, and assign each $u_{n,\alpha}$ to one of the families at $x=x(n,\alpha)$ which contains it. Use the triple consisting of its row $n$, coordinate $x$ and family index as a label $t=t(n,\alpha)$. There are countably many labels. Denote the first two entries by $n_t,x_t$ and the family of choices assigned this label by $\mathcal L_t$. Each member of $\mathcal L_t$ lies below $r_{n_t}(x_t)$. Define
+\[
+ F_t=\{(n,\alpha):t(n,\alpha)=t\},\qquad
+ s\models t\ \Longleftrightarrow\
+ (\exists d\in\mathcal L_t)\ d\leqslant s(x_t)\quad(s\in\E).
+\]
+Linkedness gives the implication
+\begin{equation}\label{eq:linked}
+ s\models t,\ s'\models t
+ \quad\Longrightarrow\quad
+ s(x_t)\wedge s'(x_t)\wedge r_{n_t}(x_t)\ne0 .
+\end{equation}
+
+Fix an injection $t\mapsto e_t$ into $\omega$. Choose representatives $g_t$ corresponding to $\one_{F_t}$ and meet them with $r_{n_t}$. Apply the disjointification above in the order of $e_t$, inserting zeros at unused indices. Thus $g_t\leqslant r_{n_t}$, the $g_t$ are pointwise disjoint, and $g_t(y)=0$ for $y<e_t$. Set
+\[
+ s^\sharp(y)=\bigvee_{\substack{e_t\leqslant y\\s\models t}}g_t(y),
+ \qquad h(y)=\max\bigl(\{y\}\cup\{x_t:e_t\leqslant y\}\bigr) .
+\]
+This construction acts on representatives. We shall never need it to descend to the quotient.
+
+\begin{lemma}\label{lem:transfer}
+For each fixed $s\in\E$, eventually
+\[
+ q_\alpha\as s\quad\Longrightarrow\quad y_\alpha\as s^\sharp .
+\]
+\end{lemma}
+\begin{proof}
+Let $w\in\A$ correspond to $s^\sharp$. If $s\models t$, then $g_t\leqslant s^\sharp$, so $w(j)=1$ off a finite subset of $F_t$. All the exceptional sets together lie in a single strip $I_\delta$. Take $\alpha\geqslant\delta$ with $q_\alpha\as s$. Since the $x(n,\alpha)$ are distinct, $s\models t(n,\alpha)$ for all but finitely many $n$. For every such $n$ we have $w(n,\alpha)=1$. This says that $\one_{C_\alpha}\as w$, as required.
+\end{proof}
+
+Apply Lemma~\ref{lem:transfer} first to $s=1$. Eventually $y_\alpha\as 1^\sharp$, and $y_\alpha$ has infinite support. Hence for infinitely many $y$ there is a $t$ with $y_\alpha(y)\wedge g_t(y)\ne0$. Each row accounts for only finitely many such $y$. Thus we can choose infinitely many distinct rows $n$ and, for each of them, a coordinate $y_n$ and a label $t_n$ such that
+\begin{equation}\label{eq:near}
+ n_{t_n}=n,\qquad y_\alpha(y_n)\wedge g_{t_n}(y_n)\ne0,
+ \qquad n\leqslant x_{t_n}\leqslant h(y_n),\quad n\leqslant y_n .
+\end{equation}
+These choices depend on $\alpha$. By~\eqref{eq:near} we may thin the rows to an infinite set $N_\alpha$ on which both $y_n$ and $x_{t_n}$ are strictly increasing. Define $p_\alpha$ to be $r_n(x_{t_n})$ at $x_{t_n}$ for $n\in N_\alpha$ and zero elsewhere.
+
+\begin{lemma}\label{lem:pair}
+The following assertions hold.
+\begin{enumerate}
+\item Eventually $p_\alpha\wedge q_\alpha$ is small.
+\item For every fixed $s\in\E$, eventually, if $q_\alpha\as s$, then $s\models t_n$ for all but finitely many $n\in N_\alpha$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:dom} and the distinctness of the $y_n$, eventually for all but finitely many $n\in N_\alpha$ we have
+\[
+ x_{t_n}\leqslant h(y_n)<m_\alpha(y_n)<x(n,\alpha).
+\]
+The last inequality follows from~\eqref{eq:far} and~\eqref{eq:near}. Terms from different rows are disjoint, proving~(i). For~(ii) use Lemma~\ref{lem:transfer}. At every $y_n$ where $y_\alpha(y_n)\leqslant s^\sharp(y_n)$, the non-zero meet in~\eqref{eq:near} forces $s\models t_n$ by disjointness of the $g_t$.
+\end{proof}
+
+\subsection{Separation on disjoint strips}
+\begin{proof}[Proof of Theorem~\ref{thm:core}]
+We construct $\aleph_1$ many pairs of disjoint classes on the $J$ side, with representatives of different pairs supported on disjoint strips. Suppose that countably many pairs have been chosen. Their supports are countable, so all lie inside some $I_\delta$. Put $s_\delta=\neg b_\delta$. Choose $\alpha\geqslant\delta$ strictly above all earlier choices, large enough for both parts of Lemma~\ref{lem:pair}, the second with the \emph{fixed} $s_\delta$. Since $b_\delta\as b_\alpha$, we have $q_\alpha\as s_\delta$. Consequently
+\begin{equation}\label{eq:earlier}
+ s_\delta\models t_n\quad\text{for all but finitely many }n\in N_\alpha .
+\end{equation}
+Take representatives $u,v$ in $\A$ corresponding to $q_\alpha,p_\alpha\wedge s_\delta$, respectively. Both supports are countable by the observation preceding~\eqref{eq:rows}. Both meet $I_\delta$ in a finite set. Erase these coordinates and replace $v$ by $v\setminus u$, which preserves its class by Lemma~\ref{lem:pair}(i). This completes the recursion.
+
+Paste the chosen $u$'s on their respective supports, putting zero elsewhere, to obtain $w\in\A$. Let $s\in\E$ correspond to $w$. At every chosen stage,
+\[
+ q_\alpha\as s,\qquad s\wedge p_\alpha\wedge s_\delta\text{ is small}.
+\]
+Choose a stage large enough for Lemma~\ref{lem:pair}(ii) with this single $s$. By~\eqref{eq:earlier} both $s$ and $s_\delta$ pass the test $t_n$ for all but finitely many $n\in N_\alpha$. By~\eqref{eq:linked} their meet with $p_\alpha$ is non-zero at each of the corresponding distinct coordinates $x_{t_n}$. This contradicts smallness.
+\end{proof}
+
+Together with the reduction in Section~\ref{subsec:reduction}, this proves Theorem~\ref{thm:boolean}(i). In particular, for all infinite cardinals $\kappa$ and $\lambda$,
+\begin{equation}\label{eq:scalar}
+ \Pow(\kappa)/\fin\cong\Pow(\lambda)/\fin
+ \quad\Longrightarrow\quad \kappa=\lambda .
+\end{equation}
+
+\subsection{Families with repetitions}
+The next proposition deduces further cases from~\eqref{eq:scalar} alone. It needs no linked families.
+
+\begin{proposition}\label{prop:repeat}
+Let $(D_i)_{i<\omega}$ be non-trivial Boolean algebras. Suppose that for every $i<\omega$ there are infinitely many $j<\omega$ such that $D_i$ is isomorphic to an interval $D_j\restriction d$. Then
+\[
+ \prod_{i<\omega}D_i\big/\fin\not\cong\Pow(\omega_1)/\fin .
+\]
+\end{proposition}
+\begin{proof}
+Let $\Psi$ be an isomorphism from $B=\prod_{i<\omega}D_i/\fin$ onto $\Pow(\omega_1)/\fin$. Choose pairwise disjoint infinite sets $X_i\subseteq\omega$ such that $D_i$ is isomorphic to an interval of $D_j$ for each $j\in X_i$. To do so, enumerate $\omega\times\omega$ in order type $\omega$, choosing a fresh eligible index for the first entry at each step. Let $Y_i\subseteq\omega_1$ represent $\Psi([\one_{X_i}])$, put $Y=\bigcup_{i<\omega}Y_i$ and take $[w]=\Psi^{-1}([Y])$.
+
+For each $i$ there is a $j_i\in X_i$ with $w(j_i)=1$, since $\one_{X_i}\as w$. Choose $d(j_i)\in D_{j_i}$ with $D_{j_i}\restriction d(j_i)\cong D_i$ and put $d=0$ elsewhere. Then $[d]\leqslant[w]$ and $B\restriction[d]\cong B$ by~\eqref{eq:interval}. Yet $d$ meets each $\one_{X_i}$ in just one coordinate. Thus $\Psi([d])$ has a representative $Z\subseteq Y$ with $Z\cap Y_i$ finite for every $i$. Hence $Z$ is countable, and it is infinite since $[d]\ne0$. Restricting $\Psi$ to this interval gives
+\[
+ \Pow(\omega_1)/\fin\cong B\cong B\restriction[d]
+ \cong\Pow(\omega)/\fin,
+\]
+contrary to~\eqref{eq:scalar}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:boolean}(ii)]
+By Section~\ref{subsec:reduction} we may assume that the index sets are $\omega$ and $\omega_1$. On the larger side restrict to the interval obtained by choosing one singleton in each factor. We would thus have an isomorphism between $\prod_{i<\omega}\Pow(M_i)/\fin$ and $\Pow(\omega_1)/\fin$, where the $M_i$ are non-empty.
+
+Call $i$ exceptional if $\{j:|M_j|\geqslant|M_i|\}$ is finite. If $i$ is exceptional with $|M_i|$ least possible, then all exceptional indices belong to this finite set. Deleting them affects neither the quotient nor the condition at the remaining indices. Since $\Pow(M_i)$ is isomorphic to an interval of $\Pow(M_j)$ whenever $|M_j|\geqslant|M_i|$, Proposition~\ref{prop:repeat} applies.
+\end{proof}
+
+\begin{remark}\label{rem:theta}
+Let $\theta$ be an infinite regular cardinal and $\kappa,\lambda\geqslant\theta$. Theorem~\ref{thm:boolean} extends to supports of size less than $\theta$. In~(i) require each factor on the smaller side to admit joins of fewer than $\theta$ elements and its non-zero elements to be covered by at most $\theta$ linked families. Use $\theta$ rows and $\theta^+$ columns in Theorem~\ref{thm:core}. At each stage of the disjointification we remove the join of fewer than $\theta$ predecessors. Regularity keeps the exceptional sets small and the suprema replacing finite maxima below $\theta$. In Proposition~\ref{prop:repeat} require $\theta$ eligible indices for each factor and enumerate $\theta\times\theta$ in order type $\theta$. The same proofs then apply.
+
+In particular $\Pow(\kappa)/[\kappa]^{<\theta}$ determines $\kappa$. It also determines $\theta$, the least size of a family without a supremum. Families of size less than $\theta$ have suprema by regularity. For disjoint sets $S_\xi$ $(\xi<\theta)$ of size $\theta$, any upper bound $[W]$ of their classes can be decreased by removing one point of $W\cap S_\xi$ for each $\xi$.
+\end{remark}
+
+\section{Central idempotents}\label{sec:lift}
+
+\subsection{Lifting}
+Let $\mathcal D$ be a proper filter on $I$ and put
+\[
+ c_{\mathcal D}(A_i)=\{a\in\ell_\infty(I,A_i):
+                 \lim_{\mathcal D}\norm{a_i}=0\}.
+\]
+The cofinite filter gives the reduced products in the introduction. For an ultrafilter we obtain the usual ultraproduct.
+
+\begin{theorem}\label{thm:lift}
+Let $(A_i)_{i\in I}$ be Banach algebras, possibly without units. Every central idempotent of $\ell_\infty(I,A_i)/c_{\mathcal D}(A_i)$ has a bounded representative consisting of central idempotents. Two such representatives determine the same class if and only if they agree on a member of $\mathcal D$.
+\end{theorem}
+
+\begin{proof}
+First lift idempotency, as in the power series argument of \cite{DH}. Let $a$ be a bounded representative and put $v_i=a_i^2-a_i$. Then $\norm{v_i}\to0$ along $\mathcal D$. In the norm-one unitisation, for $\norm{v_i}<1/8$ define
+\[
+ g_i=\sum_{k=0}^\infty\binom{-1/2}{k}(4v_i)^k,\qquad
+ p_i=a_i+(a_i-\tfrac12 1)(g_i-1).
+\]
+Here $g_i-1\in A_i$, so $p_i\in A_i$. Absolute convergence gives $g_i^2(1+4v_i)=1$ and $\norm{g_i-1}\leqslant8\norm{v_i}$. Since $g_i$ commutes with $a_i$, we have $(2p_i-1)^2=1$. Put $p_i=0$ at the remaining indices. Thus $(p_i)$ is bounded, $p_i^2=p_i$, and $\norm{p_i-a_i}\to0$ along $\mathcal D$.
+
+For an idempotent $p$ in any normed algebra the inner derivation $D_p(b)=pb-bp$ satisfies
+\[
+ D_p^3=D_p .
+\]
+Indeed, left and right multiplication by $p$ are commuting idempotents. Consequently either $D_p=0$ or $\norm{D_p}\geqslant1$. Choose $b_i$ in the unit ball with $\norm{D_{p_i}b_i}\geqslant\norm{D_{p_i}}/2$. Centrality of the class of $(p_i)$ gives $\lim_{\mathcal D}\norm{D_{p_i}}=0$. Hence $p_i$ is central on a member of $\mathcal D$, and we can put it equal to zero elsewhere.
+
+Conversely, every bounded family of central idempotents represents a central idempotent. The equality criterion follows from the separation of distinct central idempotents by distance at least one, as observed in Section~\ref{subsec:intervals}.
+\end{proof}
+
+\begin{corollary}
+A unital Banach algebra has only trivial central idempotents if and only if one, equivalently every, ultrapower of it has this property.
+\end{corollary}
+\begin{proof}
+An ultrafilter chooses one cell of the partition according as $p_i=0$ or $p_i=1$. For the converse use constant families.
+\end{proof}
+
+For a unital family, Theorem~\ref{thm:lift} identifies $\Z(\Q_I(A_i))$ with
+\begin{equation}\label{eq:bounded}
+ \{(p_i)\in\textstyle\prod_{i\in I}\Z(A_i):\sup_i\norm{p_i}<\infty\}/\fin .
+\end{equation}
+The Boolean operations in~\eqref{eq:bounded} are coordinatewise. When all the central idempotents are uniformly bounded,~\eqref{eq:bounded} is the full Boolean reduced product. This proves Theorem~\ref{thm:ring}(ii) by Theorem~\ref{thm:boolean}(ii).
+
+\subsection{Unbounded families of central idempotents}
+The distinction in~\eqref{eq:bounded} matters even for a fixed separable algebra. In the unitisation of $\ell_1$ with pointwise product, indicators of $n$-element sets are idempotents of norm $n$. We show that the argument with linked families still works.
+
+We allow the unit in each coordinate to be a central idempotent $a_i\ne0$ and use the relative Boolean algebra $\Z(A_i)\restriction a_i$, assuming $\sup_i\norm{a_i}<\infty$. This convention is preserved on passing to intervals in~\eqref{eq:bounded}. For a bounded class $u=[p]$ put
+\[
+ |u|_\infty=\inf_{F\subseteq I\text{ finite}}\ \sup_{i\notin F}\norm{p_i}.
+\]
+This is well defined and $|u\wedge v|_\infty\leqslant|u|_\infty|v|_\infty$. We continue to write $\one_S$ for the family of relative units on $S$, zero elsewhere.
+
+\begin{lemma}\label{lem:uniform}
+Let $\Phi$ be an isomorphism between two Boolean algebras of the form~\eqref{eq:bounded}, with the convention just described. If the domain has $\aleph_1$ indices, there is an uncountable set $H$ of them such that
+\[
+ \sup_{S\subseteq H}|\Phi([\one_S])|_\infty<\infty .
+\]
+\end{lemma}
+\begin{proof}
+Partition the index set into uncountable sets $H_k$ $(k\geqslant1)$. If none works, take $S_k\subseteq H_k$ with
+\[
+ |\Phi([\one_{S_k}])|_\infty> k\,|\Phi([\one_{H_k}])|_\infty .
+\]
+Setting $S=\bigcup_k S_k$ and using $\one_{S_k}=\one_S\wedge\one_{H_k}$ would give $|\Phi([\one_S])|_\infty>k$ for every $k$.
+\end{proof}
+
+\begin{lemma}\label{lem:thin}
+In a product of the form~\eqref{eq:bounded} over $\omega$, let $[a_k]$ be pairwise disjoint and suppose every finite join of these classes has $|\cdot|_\infty$ at most $C$. Then we may decrease each representative at finitely many coordinates so that the representatives are pointwise disjoint, $a_k(x)=0$ for $x<k$, and every join of a subfamily at any fixed $x$ has norm at most $C+1$.
+\end{lemma}
+\begin{proof}
+Choose strictly increasing integers $l_m\geqslant m$ such that at every $x\geqslant l_m$ the first $m+1$ representatives are disjoint and all their subjoins have norm at most $C+1$. There are only finitely many conditions at each step. Set $a_k(x)=0$ for $x<l_k$. At any fixed coordinate the retained terms form a finite initial segment.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ring}(i)]
+Assume there is a counterexample. Apply the reduction of Section~\ref{subsec:reduction} to the Boolean algebras~\eqref{eq:bounded}, allowing uniformly bounded relative units. The reduction uses only indicators, intersections with a bounded representative and restriction to its support. Thus we get an isomorphism $\Phi$ from a product on $\omega_1$ to one on $\omega$, with $\sigma$-linked factors on the latter side. Restrict on the uncountable side to the interval given by Lemma~\ref{lem:uniform}, and on the other side to its image. After deleting zero coordinates and reindexing, all images of indicators have $|\cdot|_\infty$ bounded by a fixed $C$. This bound is a consequence of multiplication of idempotents and uses no continuity of $\Phi$.
+
+We verify that the representatives constructed in the proof of Theorem~\ref{thm:core} may all be taken bounded. For the columns and strips we can erase finitely many entries of each representative to give the common bound $C+1$. For the rows apply Lemma~\ref{lem:thin}, since every finite join is the image of an indicator. In particular the element $e$ in Lemma~\ref{lem:dom} is bounded. Each $q_\alpha$ in~\eqref{eq:pick} has at most one chosen difference at each coordinate. Its norm is uniformly bounded because relative difference is $p\setminus q=p-pq$. Each $p_\alpha$ is formed from single row entries and has the same boundedness property.
+
+For the label fibres first intersect the representatives with the appropriate rows. Their classes are unchanged, and again every finite join is the image of an indicator. Lemma~\ref{lem:thin} therefore gives the $g_t$ with all pointwise subjoins uniformly bounded. This takes care of $s^\sharp$ for every $s$. All remaining Boolean operations involve only finitely many bounded families.
+
+There is one last issue in pasting on the uncountable side. Choose in advance a bounded representative $u_\alpha$ corresponding to each $q_\alpha$. On an unbounded subset of $\omega_1$ their supremum norms have a common finite bound, since $\omega_1$ has uncountable cofinality. Carry out the recursion on this subset. The only changes to $u_\alpha$ erase entries, so the pasted $w$ is bounded. The contradiction at the end of Theorem~\ref{thm:core} now applies without change.
+\end{proof}
+
+\begin{remark}
+A separable Banach algebra has at most countably many central idempotents by the separation estimate in Section~\ref{subsec:intervals}. In a complex $C^*$-algebra a central idempotent is normal, hence a projection. Thus Theorem~\ref{thm:ring}(ii) applies, for example, to von Neumann algebras with atomic centres of any cardinality. Theorem~\ref{thm:ring}(i) also applies to the Calkin algebra $\B(X)/\K(X)$ of any infinite-dimensional Banach space $X$ for which that algebra has only finitely many central idempotents.
+\end{remark}
+
+\subsection{Remainders of topological sums}
+Let $X=\bigsqcup_{i<\kappa}K_i$ be a topological sum of non-empty compact Hausdorff spaces. By~\eqref{eq:remainder}, $C(X^*)$ is isometrically isomorphic as an algebra to $\Q_\kappa(C(K_i))$. The central idempotents of $C(K_i)$ are precisely the indicators of clopen sets in $K_i$.
+
+\begin{corollary}\label{cor:top}
+Let $Y=\bigsqcup_{j<\lambda} L_j$ be another such sum, where $\kappa\ne\lambda$ are infinite. Suppose that all the clopen algebras of the summands are $\sigma$-linked, or that all are power set algebras. Then $X^*$ and $Y^*$ are not homeomorphic. Every bounded linear isomorphism $T\colon C(X^*)\to C(Y^*)$ satisfies $\norm{T}\norm{T^{-1}}\geqslant2$.
+\end{corollary}
+\begin{proof}
+A homeomorphism would contradict Theorem~\ref{thm:ring}. The norm estimate follows from the Amir--Cambern theorem \cite{A,C}.
+\end{proof}
+
+The first hypothesis holds for connected compacta. It also holds for separable compacta, since each non-empty clopen set contains a point of a fixed countable dense set and those containing the same point form a linked family.
+
+\section{Ultraprime algebras}\label{sec:ultraprime}
+
+The centre of a non-unital ultraprime algebra may be zero. We call a two-sided ring ideal $I$ of $Q$ a \emph{summand} if $Q=I\oplus J$ as additive groups for some two-sided ring ideal $J$.
+
+\begin{proposition}\label{prop:summands}
+Let $Q=\Q_\kappa(A_i)$, where the factors satisfy~\eqref{eq:ultraprime} with a common constant. If $P_S$ denotes restriction to $S\subseteq\kappa$ followed by extension by zero, then $[S]\mapsto P_S Q$ is an order isomorphism of $\Pow(\kappa)/\fin$ onto the summands of $Q$.
+\end{proposition}
+\begin{proof}
+The complementary coordinate restrictions give a decomposition. Fix $x=[(x_i)]$ with $\norm{x_i}=1$. If $S\setminus T$ is infinite, then $P_{S\setminus T}x$ belongs to $P_S Q$ and lies outside $P_T Q$. Thus the map preserves and reflects order.
+
+Let $Q=I\oplus J$. For $a=[(a_i)]\in I$ and $b=[(b_i)]\in J$ we have
+\begin{equation}\label{eq:orth}
+ \norm{a_i}\norm{b_i}\longrightarrow0
+\end{equation}
+along the cofinite filter. Otherwise the product is at least $\varepsilon>0$ on an infinite set. There we could choose $\norm{z_i}\leqslant1$ with $\norm{a_i z_i b_i}\geqslant c\varepsilon/2$, and put $z_i=0$ elsewhere. This contradicts $azb\in I\cap J=\{0\}$.
+
+Write $x=y+z$ with $y\in I$, $z\in J$, choosing representatives with $z_i=x_i-y_i$. Put $S=\{i:\norm{y_i}\geqslant1/2\}$. Then $\norm{z_i}>1/2$ off $S$. For any $a=a'+a''$ with $a'\in I$, $a''\in J$, apply~\eqref{eq:orth} to $(y,a'')$ and $(a',z)$. We obtain $P_S a''=0$ and $P_{\kappa\setminus S}a'=0$. Thus $a'=P_Sa$ and $I=P_S Q$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ring}(iii)]
+A ring isomorphism maps summands onto summands, preserving inclusion in both directions. Proposition~\ref{prop:summands} and~\eqref{eq:scalar} give the conclusion.
+\end{proof}
+
+\begin{example}
+Mathieu \cite{M2} proved~\eqref{eq:ultraprime} with $c=1$ for prime complex $C^*$-algebras. The same constant works for any subalgebra $A$ of $\B(X)$ containing the finite-rank operators, in the operator norm. Indeed, for unit vectors $\xi\in X$ and $f\in X^*$ the rank-one operator $\xi\otimes f$ has norm one and
+\[
+ \norm{a(\xi\otimes f)b}=\norm{a\xi}\norm{b^*f}.
+\]
+Take the supremum over $\xi$ and $f$ separately. In particular $\Q_\kappa(\K(X))$ determines $\kappa$ even if the non-zero space $X$ varies.
+\end{example}
+
+\begin{example}
+Some condition on multiplication is necessary. Endow $A=\ell_\infty(\omega_1)$ with zero multiplication. Both $\Q_\omega(A)$ and $\Q_{\omega_1}(A)$ have cardinality $2^{\aleph_1}$, by the upper bound $|A|^{\aleph_1}$ and the inclusion of the constants. Hence they have the same dimension over $\mathbb Q$ and are isomorphic as additive groups. For zero products an additive bijection is a ring isomorphism.
+\end{example}
+
+\section{Linear embeddings and liftings}\label{sec:operators}
+
+The two parts of Theorem~\ref{thm:linear} use different features of the index sets. For embeddings we use the copy of $\ell_\infty(\lambda)$ in $Y$ given by~\eqref{eq:copies}. For liftings we compare the supports of images of vectors in the two bounded sums.
+
+\subsection{An obstruction from sets of reals}
+We first record the selection principle used here and in the next section. We give the short partition proof of Rosenthal's lemma \cite{Ros}.
+
+\begin{lemma}\label{lem:ros}
+Let $\Gamma$ be infinite and let $m_i$ $(i\in\Gamma)$ be uniformly bounded non-negative finitely additive measures on $\Pow(\Gamma)$. Given $\varepsilon>0$, there is $H\subseteq\Gamma$ of size $|\Gamma|$ with $m_i(H\setminus\{i\})<\varepsilon$ for all $i\in H$.
+\end{lemma}
+\begin{proof}
+Starting with $G=\Gamma$, partition $G$ into $|\Gamma|$ sets of size $|\Gamma|$. If each part $B$ contains an $i$ with $m_i(G\setminus B)<\varepsilon$, choose one such $i$ per part. Otherwise replace $G$ by a failing part. This decreases $\sup_{i\in G}m_i(G)$ by at least $\varepsilon$, so the second alternative can occur only finitely often.
+\end{proof}
+
+\begin{lemma}\label{lem:local}
+Let $\Gamma$ be infinite. Suppose $U\colon\ell_\infty(\Gamma)\to C(K)$ is bounded and linear, $K$ is compact Hausdorff and $\inf_i\norm{Ue_i}>c>0$. There are $H\subseteq\Gamma$ of size $|\Gamma|$ and non-empty open sets $V_i$ $(i\in H)$ such that for every $B\subseteq H$ and $y\in V_i$,
+\[
+  i\in B\ \Longrightarrow\ |U\one_B(y)|>3c/4,\qquad
+  i\notin B\ \Longrightarrow\ |U\one_B(y)|<c/4 .
+\]
+\end{lemma}
+\begin{proof}
+Write $\mu_y=U^*\delta_y$ and let $m_y(B)$ be the norm of $\mu_y$ on functions supported on $B$. For fixed $y$ this is finitely additive, by the $\ell_\infty$ direct sum decomposition over two complementary sets. For fixed $B$ it is lower semicontinuous in $y$, being a supremum of continuous functions.
+
+Let $O_i=\{y:|Ue_i(y)|>c\}$, put $M_i=\sup_{y\in O_i}\norm{\mu_y}$ and take $y_i\in O_i$ with $\norm{\mu_{y_i}}>M_i-c/16$. By Lemma~\ref{lem:ros} we can thin to $H$ of full cardinality with $m_{y_i}(H\setminus\{i\})<c/16$ for $i\in H$. Thus
+\[
+ m_{y_i}((\Gamma\setminus H)\cup\{i\})>M_i-c/8.
+\]
+This strict inequality persists on a neighbourhood $V_i\subseteq O_i$ of $y_i$. Subtracting from $M_i$ gives $m_y(H\setminus\{i\})<c/8$ throughout $V_i$. The two estimates follow by separating the $i$th coordinate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:linear}(i)]
+By~\eqref{eq:copies} there is an isomorphic embedding $U_0\colon\ell_\infty(\lambda)\to\Q_\omega(X_n)$. For each $n$ choose a countable norming subset $\{f_{nk}:k<\omega\}$ of the dual unit ball of $X_n$, using separability. Let $P=(\omega\times\omega)^*$ and let $K$ be the closed subset of $P$ consisting of ultrafilters containing the complement of every finite union of rows $\{n\}\times\omega$. The map
+\[
+ [x]\longmapsto
+ \left.\widehat{\bigl((n,k)\mapsto f_{nk}(x_n)\bigr)}\right|_K
+\]
+is an isometry into $C(K)$, where the hat denotes extension to the Stone--\v{C}ech compactification. Indeed, the upper bound follows by deleting finitely many rows. For the lower bound choose strictly increasing $n_l$ and indices $k_l$ such that $|f_{n_l k_l}(x_{n_l})|\to\limsup_n\norm{x_n}$, and take a free ultrafilter on these pairs.
+
+Apply Lemma~\ref{lem:local} to the resulting embedding $U$ into $C(K)$. For each $i\in H$ choose $A_i\subseteq\omega\times\omega$ with $\varnothing\ne A_i^*\cap K\subseteq V_i$. Each $A_i$ meets infinitely many rows. For $B\subseteq H$ let $v_B$ be a bounded scalar function on $\omega\times\omega$ representing $U\one_B$ on $K$, and put $P_B=\{(n,k):|v_B(n,k)|>c/2\}$. Then
+\begin{equation}\label{eq:qset}
+ i\in B\quad\Longleftrightarrow\quad
+ A_i\setminus P_B\text{ meets only finitely many rows}.
+\end{equation}
+For $i\in B$, a counterexample would give a free ultrafilter on one point from each of infinitely many offending rows, contrary to the first estimate in Lemma~\ref{lem:local}. For $i\notin B$ the second estimate similarly shows that $A_i\cap P_B$ meets only finitely many rows.
+
+In particular the $A_i$ are distinct. For fixed $B$ the right side of~\eqref{eq:qset} defines an $F_\sigma$ subset of $2^{\omega\times\omega}$, since containment in $P_B$ beyond a fixed row is closed. Hence $\{A_i:i\in H\}$ is a $Q$-set of size $\lambda$ in a copy of the Cantor set.
+\end{proof}
+
+\begin{corollary}\label{cor:cohen}
+In the extension of a model of $\mathsf{GCH}$ by $\aleph_2$ Cohen reals,
+$2^{\aleph_0}=2^{\aleph_1}=\aleph_2$, yet $Q_{\omega_1}$ does not embed isomorphically into any $\Q_\omega(X_n)$ with separable factors.
+\end{corollary}
+\begin{proof}
+The forcing of finite partial functions from $\omega_2\times\omega$ to $2$ has the countable chain condition. Every subset of $\omega_1$ has a nice name. There are at most $(\aleph_2)^{\aleph_1}=\aleph_2$ such names in the ground model, since each ordinal requires only a countable antichain. The generic reals give the reverse bound.
+
+If $(x_\xi)_{\xi<\omega_1}$ are distinct reals in the extension, their sequence has a name supported on a ground-model set $I$ of at most $\aleph_1$ coordinates. Choose distinct coordinates $j_\xi$ outside $I$ in the ground model. Select $x_\xi$ precisely when the first bit of the $j_\xi$th generic real is one. No Borel set can have this trace. Indeed, a name for a Borel code uses only countably many coordinates. Below any condition purporting to force equality, flip a bit at $(j_\xi,0)$ outside its domain and outside the support of the code. This fixes the sequence and the code and reverses membership of $x_\xi$ in the selected set. Thus there is no $Q$-set of size $\aleph_1$, and Theorem~\ref{thm:linear}(i) applies.
+\end{proof}
+
+\subsection{Distance from operators which lift}
+We use the notation of Theorem~\ref{thm:linear} and denote a lifting of $L$ by $\widetilde L$, as in Section~\ref{subsec:norm}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:linear}(ii)]
+We shall use the fact that a weakly compact operator sends a sequence equivalent to the unit vector basis of $c_0$ to a norm-null sequence. Indeed, restrict to its closed span. The adjoint of the restriction maps the dual unit ball to a relatively weakly compact subset of $\ell_1$, which is relatively norm compact by the Eberlein--\v{S}mulian theorem and the Schur property. The coordinates tend to zero uniformly on this set.
+
+First let $T\colon Y\to X$. The bounded sum over $\kappa$ has a norming family of at most $\kappa$ functionals, by the density assumption on the factors. Partition $\lambda$ into $\lambda$ infinite sets and let $v_\xi$ be a family of unit vectors on the $\xi$th set and zero elsewhere. For each member $f$ of the norming family,
+\[
+ \sum_{\xi<\lambda}|f(\widetilde L v_\xi)|
+ \leqslant\norm{f}\norm{\widetilde L},
+\]
+as is seen by taking finite sums with appropriate phases. Thus $\widetilde L v_\xi=0$ outside a set of size at most $\kappa$. Choose countably many distinct remaining indices. Their classes span an isometric copy of $c_0$, so $W\pi_Y v_\xi$ tends to zero along this sequence. Since $\norm{T\pi_Y v_\xi}\geqslant1/\norm{T^{-1}}$, the estimate follows.
+
+Now let $T\colon X\to Y$. The restriction of $\widetilde L$ to $c_0(\kappa,X_i)$ takes values in $c_0(\lambda,Y_j)$ supported on a common set $H$ of size at most $\kappa$. Indeed, take the union of the countable supports of the images of a dense subset of size at most $\kappa$. Choose disjoint countably infinite $S_n\subseteq\lambda\setminus H$. Enumerate each $S_n$ and use unit vectors and their norming functionals to obtain contractions
+\[
+ J_n\colon Q_\omega\longrightarrow Y,\qquad R_n\colon Y\longrightarrow Q_\omega,
+ \qquad R_nJ_n=\id .
+\]
+Here $J_n$ inserts a scalar family on $S_n$ and $R_n$ reads off its scalar coordinates. Applying these functionals on $S_n$ to $\widetilde L$ annihilates $c_0(\kappa,X_i)$. Thus $R_nL$ factors as $\pi_\omega V_n$ for some bounded $V_n\colon X\to\ell_\infty$, where $\pi_\omega\colon\ell_\infty\to Q_\omega$ is the quotient map.
+
+We have $\norm{WT^{-1}J_n}\to0$. Otherwise choose unit vectors on a subsequence witnessing a fixed positive lower bound. Their images under $J_n$ span an isometric copy of $c_0$ by disjointness, contradicting weak compactness of $WT^{-1}$. If the asserted estimate failed, for large $n$ we would have
+\[
+ \norm{\id-R_nLT^{-1}J_n}
+ \leqslant\norm{T-L-W}\norm{T^{-1}}+\norm{WT^{-1}J_n}<1 .
+\]
+Then $\pi_\omega V_nT^{-1}J_n$ would be invertible. Composing its lift with its inverse would give a bounded linear right inverse of $\pi_\omega$, contradicting Phillips's theorem \cite{Phil} that $c_0$ is uncomplemented in $\ell_\infty$.
+\end{proof}
+
+\section{Distortion of linear isomorphisms}\label{sec:scalar}
+
+We first prove Theorem~\ref{thm:complemented}, using only a bounded left inverse. The argument will also supply the column measures needed for Theorem~\ref{thm:distance}.
+
+\subsection{Localisation on uniform ultrafilters}
+A complemented embedding is equivalent to the existence of bounded linear operators $T\colon Q_\lambda\to Q_\omega$ and $S\colon Q_\omega\to Q_\lambda$ with $ST=\id$. Rescale them reciprocally so that $\norm{T}=1$, and put $D=\norm{S}$. By~\eqref{eq:remainder} we may identify the spaces with $C(K)$ and $C(L)$ for $K=\lambda^*$, $L=\omega^*$. Write
+\[
+ \mu_y=T^*\delta_y\quad(y\in L),\qquad
+ \nu_x=S^*\delta_x\quad(x\in K).
+\]
+These are regular scalar measures, possibly complex. For $H\subseteq\lambda$ put $t_H=T\chi_H$, where $\chi_H$ denotes the indicator of $H^*$ as in Section~\ref{subsec:stone}. For pairwise disjoint $H_1,\ldots,H_m$ we have
+\begin{equation}\label{eq:mass}
+ \sum_{i=1}^m|t_{H_i}(y)|\leqslant\norm{\mu_y}\leqslant1\qquad(y\in L).
+\end{equation}
+
+Fix an uncountable regular cardinal $\theta\leqslant\lambda$ and identify a subset of $\lambda$ of size $\theta$ with $\theta$ by a chosen enumeration. Let $U\subseteq\theta^*\subseteq K$ consist of the uniform ultrafilters on $\theta$, those all of whose members have size $\theta$. For $H\subseteq\theta$ put $U_H=U\cap H^*$. Regularity gives
+\begin{equation}\label{eq:tails}
+ U_H=\bigcap_{\delta<\theta}(H\setminus\delta)^* .
+\end{equation}
+Consequently a bound $|f|\leqslant c$ on $U_H$ for a fixed continuous $f$ holds with any positive slack on $(H\setminus\delta)^*$ for all sufficiently large $\delta$, by compactness. If $H$ is a union of disjoint columns, fewer than $\theta$ of them meet $\delta$. Throughout this argument, \emph{eventually} means on a final segment of $\theta$.
+
+Put $C=\sup_{x\in U}\norm{\nu_x}$, so $1\leqslant C\leqslant D$. Choose $\eta>0$ and then $\varepsilon>0$ so small that
+\begin{equation}\label{eq:margin}
+ b=2D\eta+24\varepsilon/\eta+4\varepsilon<1/8.
+\end{equation}
+The estimate below holds for any such choice of $\eta$ and $\varepsilon$.
+
+\begin{lemma}\label{lem:localise}
+There are a set $A\subseteq\theta$ of size $\theta$ and $g\in C(L)$ with $\norm{g}\leqslant1$ and $|Sg-C|<\varepsilon$ on $A^*$ such that
+\begin{equation}\label{eq:loc}
+ \sum_{i=1}^m\int_L |t_{H_i}|\,d|\nu_x|\leqslant\varepsilon
+\end{equation}
+whenever $x\in U_A$, the $H_i$ are disjoint subsets of $A$ and $x\notin H_i^*$ for all $i$.
+\end{lemma}
+\begin{proof}
+Choose $x_0\in U$ and $g$ in the unit ball with $|Sg(x_0)-C|<\varepsilon$, multiplying $g$ by a scalar of modulus one if necessary. The inequality persists on a clopen neighbourhood $A_0^*\subseteq\theta^*$ of $x_0$.
+
+Take the supremum of the left side of~\eqref{eq:loc} over all admissible points and families for $A_0$, allowing the empty family. It is at most $D$ by~\eqref{eq:mass}. For fixed $H$ the function
+\[
+ x\longmapsto\int |t_H|\,d|\nu_x|
+      =\sup_{\norm{s}\leqslant1}|S(s t_H)(x)|
+\]
+is lower semicontinuous. Fix a point and a finite family within $\varepsilon$ of the supremum. Choose a smaller clopen neighbourhood $A^*$ of that point where their sum still exceeds the supremum minus $\varepsilon$, deleting the chosen sets from $A_0$ before choosing $A$. The point is uniform, so $|A|=\theta$. Any new admissible family at any $x\in U_A$ can be adjoined to the fixed one, which proves~\eqref{eq:loc}.
+\end{proof}
+
+\subsection{Rows and thin sets}
+Put $r=t_A$ and, to simplify notation, $v_\delta=t_{A\cap\delta}$ for $\delta<\theta$. Arrange $A$ in an array $(a_{n\alpha})_{n<\omega,\,\alpha<\theta}$ without repetitions. Write $R_n$ for its rows and $C_\alpha$ for its columns. The ordinal cuts $A\cap\delta$ always refer to the original order in $\theta$.
+
+Choose clopen sets $G_n\subseteq L$ with
+\[
+ \{|r|\geqslant\eta,\ |t_{R_n}-r|\leqslant\eta/8\}
+ \subseteq G_n\subseteq
+ \{|r|>\eta/2,\ |t_{R_n}-r|<\eta/4\}.
+\]
+Put $B_n=G_n\setminus\bigcup_{j<n}G_j$. Choose a partition $(J_n)_{n<\omega}$ of $\omega$ with $J_n^*=B_n$. To do this, make arbitrary representatives disjoint by subtracting their finitely many predecessors, then assign each leftover integer $k$ to $J_k$. Call $E\subseteq\omega$ \emph{thin} if $E\cap J_n$ is finite for every $n$.
+
+For $x\in U_{R_n}$ we have
+\begin{equation}\label{eq:badrow}
+ |\nu_x|\bigl(\{|r|\geqslant\eta\}\setminus B_n\bigr)
+ \leqslant12\varepsilon/\eta .
+\end{equation}
+Indeed, where $|r|\geqslant\eta$, failure of membership in $G_n$ implies $|t_{A\setminus R_n}|>\eta/8$, and membership in an earlier $G_j$ implies $\sum_{j<n}|t_{R_j}|>\eta/4$. Apply~\eqref{eq:loc} separately to the two expressions. If $E$ is thin and $s\in C(L)$ is supported on $E^*$ with $\norm{s}\leqslant1$, then $E^*$ misses $B_n$. Hence
+\begin{equation}\label{eq:thin}
+ |S(sr)|\leqslant D\eta+12\varepsilon/\eta\leqslant b
+ \quad\text{on }U_A .
+\end{equation}
+The estimate holds first on each $U_{R_n}$, and their union is dense in $U_A$ since every subset of $A$ of size $\theta$ meets some row in $\theta$ points.
+
+\subsection{An estimate on the columns}
+Choose any $x_\alpha\in C_\alpha^*$ for each $\alpha<\theta$. Put
+\[
+ F=\overline{\bigcup_{n<\omega}B_n}^{\,L},\qquad O=L\setminus F.
+\]
+A clopen subset of $L$ lies in $O$ precisely when it has the form $E^*$ for a thin set $E$. By regularity choose a thin set $D_\alpha$ with
+\begin{equation}\label{eq:D}
+ |\nu_{x_\alpha}|(O\setminus D_\alpha^*)<\varepsilon .
+\end{equation}
+Indeed, take a compact subset of $O$ carrying all but $\varepsilon$ of the variation there and insert a clopen neighbourhood inside $O$. Taking the closure in the definition of $F$ matters. Points outside all the $B_n$ but in their closure have no thin neighbourhood.
+
+\begin{lemma}\label{lem:rowtest}
+For every fixed $s\in C(L)$ of norm at most one, eventually
+\begin{equation}\label{eq:column}
+ |S(sr)(x_\alpha)|\leqslant b+\int_{D_\alpha^*}|s|\,d|\nu_{x_\alpha}|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppose the estimate fails on a set $\Gamma_0\subseteq\theta$ of size $\theta$. For $J\subseteq\Gamma_0$ put $H_J=\bigcup_{\beta\in J}C_\beta$. We construct $f_J\in C(F)$ of norm at most one by prescribing
+\[
+ f_J|_{B_n}=t_{H_J\cap R_n}|_{B_n}\qquad(n<\omega).
+\]
+On each $J_n$ take a bounded scalar representative of the prescribed function on $J_n^*$, truncating radially at one. Combining the representatives gives a bounded function on $\omega$ whose continuous extension has the required restriction to $F$. Uniqueness follows from density.
+
+In particular $f_{\{\alpha\}}=0$, since a column meets a row in just one point. Moreover $J\mapsto f_J$ is finitely additive and for disjoint $J_1,\ldots,J_m$,
+\[
+ \sum_{i=1}^m|f_{J_i}|\leqslant1\quad\text{on }F .
+\]
+Both assertions hold on each $B_n$ by construction and~\eqref{eq:mass}, and hence on $F$. For each $\alpha\in\Gamma_0$ let $m_\alpha$ be the variation of the finitely additive map
+\[
+ J\longmapsto f_J\in L_1(F,|\nu_{x_\alpha}|).
+\]
+Thus $m_\alpha(J)$ is the supremum of the sums of the norms over finite partitions of $J$. Refining partitions shows that $m_\alpha$ is finitely additive, and the preceding inequality gives $m_\alpha(\Gamma_0)\leqslant D$. By Lemma~\ref{lem:ros} there is $\Gamma\subseteq\Gamma_0$ of size $\theta$ with
+\begin{equation}\label{eq:Fsmall}
+ \int_F |f_\Gamma|\,d|\nu_{x_\alpha}|<\varepsilon
+ \qquad(\alpha\in\Gamma),
+\end{equation}
+since $f_\Gamma=f_{\Gamma\setminus\{\alpha\}}$ for each such $\alpha$.
+
+Write $H=H_\Gamma$ and extend $f_\Gamma$ to $G\in C(L)$ of norm at most one. Let $w$ be the indicator of a clopen set containing $\{|r|\geqslant2\eta\}$ and contained in $\{|r|>\eta\}$. We claim that
+\[
+ |S(s(r-wG))(x)|\leqslant 2D\eta+24\varepsilon/\eta+\varepsilon
+ \qquad(x\in U_H).
+\]
+First take $x\in U_{H\cap R_n}$. In $r-wG=(1-w)r+w(r-G)$ the first term has norm at most $2\eta$. On $B_n$ we have $r-G=t_{A\setminus(H\cap R_n)}$, whose modulus has integral at most $\varepsilon$ against $|\nu_x|$ by~\eqref{eq:loc}. Off $B_n$ the second term has modulus at most two and is zero unless $|r|>\eta$. Apply~\eqref{eq:badrow} to obtain the claim at $x$. The union of the $U_{H\cap R_n}$ is dense in $U_H$ by regularity of $\theta$, proving the claim.
+
+The functions $s,w,G$ are now fixed. By~\eqref{eq:tails} the claim holds with an extra $\varepsilon$ at $x_\alpha$ for all sufficiently large $\alpha\in\Gamma$. To estimate $S(swG)(x_\alpha)$ split the integral over $F$, $O\setminus D_\alpha^*$ and $D_\alpha^*$. The first two terms have modulus at most $\varepsilon$ each by~\eqref{eq:Fsmall} and~\eqref{eq:D}. The last is bounded by the integral in~\eqref{eq:column}. This gives~\eqref{eq:column}, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:complemented}]
+For each fixed thin $E$, apply~\eqref{eq:column} with $s=\mathbf 1_{L\setminus E^*}$. Since $Sr=1$ on $A^*$, estimates~\eqref{eq:thin} and~\eqref{eq:tails} give, eventually,
+\[
+ |\nu_{x_\alpha}|(D_\alpha^*\setminus E^*)\geqslant1-2b-\varepsilon>0 .
+\]
+Thus $D_\alpha\setminus E$ is infinite eventually. Put
+\[
+ d_\alpha(n)=\max\bigl(\{0\}\cup(D_\alpha\cap J_n)\bigr).
+\]
+For $h\in\omega^\omega$ the set $E=\bigcup_n(J_n\cap[0,h(n)])$ is thin. Hence
+\begin{equation}\label{eq:unbounded}
+ \bigl|\{\alpha<\theta:d_\alpha\leqslant^* h\}\bigr|<\theta .
+\end{equation}
+Taking $\theta=\omega_1$ gives $\mathfrak b=\aleph_1$, since every countable family is bounded by diagonalisation. For each regular uncountable $\theta\leqslant\lambda$, a dominating family of size less than $\theta$ would cover $\theta$ by fewer than $\theta$ exceptional sets in~\eqref{eq:unbounded}, contrary to regularity. Thus $\lambda\leqslant\mathfrak d$, since otherwise we could take $\theta=\mathfrak d^+$.
+\end{proof}
+
+\begin{remark}
+For each $h$, the conclusion in~\eqref{eq:unbounded} is that $d_\alpha(n)>h(n)$ for infinitely many $n$, for all sufficiently large $\alpha$. This does not imply eventual domination in the variable $n$.
+\end{remark}
+
+\subsection{The use of a two-sided inverse}\label{subsec:twoinverses}
+We now take $\theta=\omega_1$ and assume that $T$ is onto and $S=T^{-1}$. In the notation above we shall prove
+\begin{equation}\label{eq:localD}
+ D(1-1/C)\geqslant2 .
+\end{equation}
+This implies Theorem~\ref{thm:distance} since $C\leqslant D$. The estimate holds for \emph{every} choice of the copy of $\omega_1$ in $\lambda$. In particular, if $D=3$, the supremum of $\norm{\nu_x}$ over each corresponding set of uniform ultrafilters must equal $3$.
+
+Suppose to the contrary that $2>D(1-1/C)$. Before starting the construction choose $\sigma>0$ and $0<\rho<a=1/C-\sigma$ so small that
+\[
+ 1+C(a-\rho)>D(1-a+\rho).
+\]
+Choose $0<\eta<a/4$ sufficiently small and then $\varepsilon>0$ sufficiently small that in addition to~\eqref{eq:margin} we have
+\begin{equation}\label{eq:errors}
+ \begin{gathered}
+ 12\varepsilon/\eta+16\varepsilon/\rho<C\sigma/2,\\
+ 1+C(a-\rho)>D(1-a+\rho)+2\varepsilon+2b/a .
+ \end{gathered}
+\end{equation}
+Fix a free ultrafilter $\mathcal U$ on $\omega$. Use $x_\alpha=\lim_{n\to\mathcal U}a_{n\alpha}\in C_\alpha^*$ in~\eqref{eq:D}. The estimates just proved apply with these choices.
+
+Choose $Z\subseteq\omega$ with
+\[
+ \{|r|\geqslant 1/C-\sigma/2\}\subseteq Z^*
+ \subseteq\{|r|\geqslant a\}.
+\]
+For $\delta<\omega_1$ choose $W_\delta\subseteq\omega$ so that
+\begin{equation}\label{eq:W}
+ \{|v_\delta|\leqslant\rho/16\}\subseteq W_\delta^*
+ \subseteq\{|v_\delta|<\rho/8\}.
+\end{equation}
+
+\begin{lemma}\label{lem:thinbound}
+The sets just chosen satisfy the following properties.
+\begin{enumerate}
+\item For every thin $E\subseteq Z$, we have $|v_\delta|>\rho$ throughout $E^*$ for all sufficiently large $\delta$.
+\item For each $n$ and finite $F\subseteq\omega_1$ the set $J_n\cap Z\cap\bigcap_{\delta\in F}W_\delta$ is infinite.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Replace $g$ on the clopen set $E^*$ by $-r/|r|$, obtaining $g'$ with $\norm{g'}\leqslant1$. We have $g'-g=sr$ for some $s$ supported on $E^*$ with $\norm{s}\leqslant2/a$. By~\eqref{eq:thin}, $|Sg'-C|\leqslant\varepsilon+2b/a$ on $U_A$. By~\eqref{eq:tails}, for every sufficiently large $\delta$,
+\[
+ |Sg'-C|\leqslant 2\varepsilon+2b/a
+ \quad\text{on }(A\setminus\delta)^* .
+\]
+If $y\in E^*$ and $|v_\delta(y)|\leqslant\rho$, then
+$\mu_y((A\setminus\delta)^*)=r(y)-v_\delta(y)$ has modulus at least $a-\rho$. Integrate $Sg'$ against $\mu_y$, using the preceding estimate on the tail and $\norm{Sg'}\leqslant D$ elsewhere. Since $TSg'=g'$ and $|g'(y)-Cr(y)|=1+C|r(y)|$, we get
+\[
+ \begin{aligned}
+ 1+C(a-\rho)&\leqslant |g'(y)-C(r(y)-v_\delta(y))|\\
+             &\leqslant 2\varepsilon+2b/a+D(1-a+\rho),
+ \end{aligned}
+\]
+contrary to~\eqref{eq:errors}.
+
+(ii) Take $x\in U_{R_n}$. Splitting the finitely many nested $A\cap\delta$ into disjoint increments gives
+$\int\max_{\delta\in F}|v_\delta|\,d|\nu_x|\leqslant\varepsilon$
+by~\eqref{eq:loc}, since all increments are countable. The maximum over the empty set is taken as zero. If the asserted intersection were finite, its remainder would be empty. By~\eqref{eq:badrow} and~\eqref{eq:W}, the region where $|r|\geqslant1/C-\sigma/2$ would have $|\nu_x|$-measure at most $12\varepsilon/\eta+16\varepsilon/\rho$. It would follow that
+\[
+ 1=|Sr(x)|\leqslant C(1/C-\sigma/2)+12\varepsilon/\eta+16\varepsilon/\rho<1 .
+\]
+\end{proof}
+
+\subsection{Transferring a fixed clopen set}
+For each $n$ put $m_n=\min(Z\cap J_n)$ and set
+\[
+ E_\alpha=\bigcup_{n<\omega}\ \bigcup_{k\in D_\alpha\cap J_n}
+     \bigl(Z\cap J_n\cap[0,\max\{k,m_n\}]\bigr).
+\]
+This is a thin subset of $Z$. Choose $\delta_\alpha>\alpha$ so that
+\begin{equation}\label{eq:late}
+ |v_{\delta_\alpha}|>\rho\quad\text{on }E_\alpha^*
+\end{equation}
+by Lemma~\ref{lem:thinbound}(i). By part~(ii) we may choose $q(n,\alpha)\in Z\cap J_n$ with $q(n,\alpha)\in W_\beta$ for all but finitely many $n$, for each $\beta\leqslant\delta_\alpha$. Enumerate these countably many conditions and impose the first $n$ at step $n$.
+
+Put $y_\alpha=\lim_{n\to\mathcal U}q(n,\alpha)$ in $\beta\omega$, with the same ultrafilter as for $x_\alpha$. The limit belongs to $L$ because the rows $J_n$ are disjoint. By construction
+\begin{equation}\label{eq:early}
+ y_\alpha\in W_\beta^*,\qquad |v_\beta(y_\alpha)|<\rho/8
+ \quad(\beta\leqslant\delta_\alpha).
+\end{equation}
+
+We now transfer each fixed test on the labels $t\in Z$ back to $L$. Regard $q$ as a map on $A$ by setting $q(a_{n\alpha})=q(n,\alpha)$, and write $F_t=q^{-1}(\{t\})$. For $t\in Z\cap J_n$ choose a clopen set $H_t$ satisfying
+\[
+ \{|t_{F_t}-r|\leqslant\eta/8\}\subseteq H_t
+ \subseteq\{|t_{F_t}-r|<\eta/4\}.
+\]
+Inside $B_n$ assign priority to the least qualifying label, that is, take the disjoint clopens
+\[
+ B_n\cap\Bigl(H_t\setminus
+         \bigcup_{\substack{j\in Z\cap J_n\\j<t}}H_j\Bigr).
+\]
+Lift these to disjoint subsets of $J_n$ by finite changes. From the lift for $t$ delete all $k<t$ before setting $p(k)=t$ on that lift. Assign every remaining $k\in J_n$ the value $\min(Z\cap J_n)$. Let $\bar p\colon\beta\omega\to\beta\omega$ be the continuous extension of $p$.
+
+The map $p$ preserves the rows. Hence its restriction to $D_\alpha$ is finite-to-one, so $\bar p(D_\alpha^*)\subseteq L$. Our choice of lifts gives $p(k)\leqslant\max\{k,\min(Z\cap J_n)\}$ for $k\in J_n$. Thus $p[D_\alpha]\subseteq E_\alpha$ for every $\alpha$. Define
+\[
+ \tau_\alpha=\bar p_*\bigl(|\nu_{x_\alpha}|\restriction D_\alpha^*\bigr).
+\]
+This positive measure on $L$ has mass at most $D$ and is supported on $E_\alpha^*$. Put $M=1/2$.
+
+\begin{lemma}\label{lem:fixedlinear}
+For every fixed clopen $W\subseteq L$, for all sufficiently large $\alpha$ we have
+\[
+ y_\alpha\in W\quad\Longrightarrow\quad\tau_\alpha(W)\geqslant M.
+\]
+\end{lemma}
+\begin{proof}
+Choose $P\subseteq\omega$ with $P^*=W$. Write $f$ for the indicator of the closure of $P$ in $\beta\omega$ and set $s=(f\circ\bar p)|_L$. We first show that eventually
+\begin{equation}\label{eq:transferlinear}
+ |S(sr)(x_\alpha)-f(y_\alpha)|\leqslant b+\varepsilon .
+\end{equation}
+Take $x\in U_{F_t}$, where $t\in J_n\cap Z$. On $\{|r|\geqslant\eta\}$ the points outside $B_n$ have $|\nu_x|$-measure at most $12\varepsilon/\eta$ by~\eqref{eq:badrow}. Inside $B_n$ and still with $|r|\geqslant\eta$, failure of the test for $t$ implies $|t_{A\setminus F_t}|>\eta/8$. Success of an earlier test implies that the sum of the $|t_{F_j}|$ over earlier labels in this row exceeds $\eta/4$. By~\eqref{eq:loc} these account for at most another $12\varepsilon/\eta$ in measure. Outside these exceptions, where $|r|\geqslant\eta$, we have $\bar p=t$. Since $Sr(x)=1$ and $|s-f(t)|\leqslant1$, we obtain
+\[
+ |S(sr)(x)-f(t)|\leqslant D\eta+24\varepsilon/\eta\leqslant b .
+\]
+The union of the $U_{F_t}$ is dense in $U_A$, since there are countably many labels. On $U_A$ the continuous functions $S(sr)$ and $\chi_{q^{-1}(P)}$ therefore differ by at most $b$. Now use~\eqref{eq:tails} and $\chi_{q^{-1}(P)}(x_\alpha)=f(y_\alpha)$ to obtain~\eqref{eq:transferlinear}.
+
+Apply Lemma~\ref{lem:rowtest} to this fixed $s$. Since $\bar p$ takes $D_\alpha^*$ into $L$, the integral in~\eqref{eq:column} is exactly $\tau_\alpha(W)$. For all sufficiently large $\alpha$ with $y_\alpha\in W$ we obtain
+\[
+ 1-b-\varepsilon\leqslant |S(sr)(x_\alpha)|\leqslant b+\tau_\alpha(W).
+\]
+By~\eqref{eq:margin} this gives the assertion.
+\end{proof}
+
+\subsection{Removing a fixed amount of mass}
+\begin{proof}[Proof of Theorem~\ref{thm:distance}]
+Consider the pairs $(W,\Gamma_0)$, where $W\subseteq L$ is clopen, $\Gamma_0\subseteq\omega_1$ is uncountable and $y_\alpha\in W$ for $\alpha\in\Gamma_0$. The numbers $\sup_{\alpha\in\Gamma_0}\tau_\alpha(W)$ lie in $[0,D]$. Fix a pair for which this number is less than $M/2$ above the infimum over all pairs. We shall reach a contradiction by finding a clopen $W'\subseteq W$ and an uncountable $\Gamma\subseteq\Gamma_0$ such that for every $\alpha\in\Gamma$,
+\begin{equation}\label{eq:decrease}
+ y_\alpha\in W',\qquad \tau_\alpha(W')\leqslant\tau_\alpha(W)-M/2.
+\end{equation}
+
+Choose recursively an uncountable $\Gamma_1\subseteq\Gamma_0$ and disjoint intervals $I_\alpha=[\beta_\alpha,\delta_\alpha)$ with $\beta_\alpha\leqslant\alpha$ and
+\begin{equation}\label{eq:loss}
+ \tau_\alpha(W\cap W_{\beta_\alpha}^*)\geqslant M .
+\end{equation}
+At each stage first fix $\beta$ above all earlier right endpoints. Then choose $\alpha\in\Gamma_0$, $\alpha\geqslant\beta$, sufficiently large for Lemma~\ref{lem:fixedlinear} with the fixed clopen $W\cap W_\beta^*$. This works by~\eqref{eq:early}. Put $\beta_\alpha=\beta$.
+
+Write $l_\alpha=t_{A\cap I_\alpha}=v_{\delta_\alpha}-v_{\beta_\alpha}$. By~\eqref{eq:early}, \eqref{eq:late} and~\eqref{eq:W},
+\[
+ |l_\alpha(y_\alpha)|<\rho/4,\qquad
+ |l_\alpha|>7\rho/8\quad\text{on }E_\alpha^*\cap W_{\beta_\alpha}^* .
+\]
+We need one function giving this separation for uncountably many indices. For $J\subseteq\Gamma_1$ put $H_J=\bigcup_{\beta\in J}(A\cap I_\beta)$. For each $\alpha\in\Gamma_1$ take the variation of the finitely additive vector measure
+\[
+  J\longmapsto\bigl(t_{H_J}(y_\alpha),\,t_{H_J}\bigr)
+     \in\scal\oplus_1 L_1(\tau_\alpha).
+\]
+This variation is the supremum of sums of norms over finite partitions. It is finitely additive by refinement of partitions. For disjoint $J_i$ we have $\sum_i|t_{H_{J_i}}|\leqslant1$ for every finite sum by~\eqref{eq:mass}. Evaluating at $y_\alpha$ and integrating against $\tau_\alpha$ gives the bound $1+D$ for the variation. Lemma~\ref{lem:ros} gives an uncountable $\Gamma\subseteq\Gamma_1$ such that $H=H_\Gamma$ satisfies
+\[
+ |t_H(y_\alpha)-l_\alpha(y_\alpha)|
+ +\int |t_H-l_\alpha|\,d\tau_\alpha
+ <\min\{\rho/8,M\rho/16\}\qquad(\alpha\in\Gamma).
+\]
+Choose a clopen $V$ between $\{|t_H|\leqslant3\rho/8\}$ and $\{|t_H|<\rho/2\}$ and put $W'=W\cap V$. All the retained $y_\alpha$ lie in $W'$. On $V\cap E_\alpha^*\cap W_{\beta_\alpha}^*$ we have $|t_H-l_\alpha|>3\rho/8$. Thus this intersection has $\tau_\alpha$-measure less than $M/6$. By the support condition and~\eqref{eq:loss}, passing from $W$ to $W'$ removes at least $M/2$ of the mass, as claimed.
+
+The pair $(W',\Gamma)$ now contradicts the choice of $(W,\Gamma_0)$. This proves~\eqref{eq:localD} and hence the theorem.
+\end{proof}
+
+\begin{remark}
+The restriction on the distortion enters only in Lemma~\ref{lem:thinbound}. With the error terms set to zero, part~(i) needs $1+Ca>D(1-a)$, whereas the estimate in part~(ii) requires a threshold below $1/C$. Thus the available interval for $a$ is
+\[
+ \frac{D-1}{D+C}<a<\frac{1}{C}.
+\]
+It is non-empty exactly when $D(1-1/C)<2$. Improving the error terms alone cannot overcome this restriction.
+\end{remark}
+
+\subsection{Positive isomorphisms}
+The bound improves if the operator from the larger quotient is positive. Positivity of its inverse is unnecessary.
+
+\begin{corollary}\label{cor:positive}
+If $\lambda$ is uncountable and $T\colon Q_\lambda\to Q_\omega$ is a positive bounded linear isomorphism onto $Q_\omega$, then
+\[
+ \norm{T}\norm{T^{-1}}\geqslant 2+\sqrt5 .
+\]
+\end{corollary}
+\begin{proof}
+Suppose the distortion is smaller. Since $T$ is onto, $T1$ is strictly positive everywhere. Dividing by $T1$ gives a positive unital operator of norm one whose inverse has norm at most the original distortion. Denote the normalised operator again by $T$, and use $S,D,C$ as above. The inverse preserves real-valued functions, also in the complex case, by injectivity of $T$. The signed measure $\nu_x$ has mass one, so $\nu_x^+(L)\leqslant C_+=(C+1)/2$ on $U$.
+
+We detail the changes to the estimates. Take $a=1/C_+-\sigma$ and let $Z^*$ contain $\{r\geqslant 1/C_+-\sigma/2\}$ and lie in $\{r\geqslant a\}$. Keep~\eqref{eq:margin} and in~\eqref{eq:errors} replace $C\sigma/2$ by $C_+\sigma/2$, retaining $C$ in the second line. The choices are possible since at $\sigma=\rho=0$ the difference in that line is
+\[
+ 1+C/C_+-D(1-1/C_+)=\frac{1+D+(3-D)C}{1+C}>0.
+\]
+Indeed, if $D>3$ use $C\leqslant D$ and $1+4D-D^2>0$. Lemma~\ref{lem:thinbound}(i) uses only the second line of~\eqref{eq:errors}. In part~(ii) use $r\geqslant0$ and $1=Sr(x)\leqslant\int r\,d\nu_x^+$, giving the upper bound $C_+(1/C_+-\sigma/2)+12\varepsilon/\eta+16\varepsilon/\rho<1$ in the contradiction.
+
+Lemma~\ref{lem:rowtest} used only $ST=\id$. The transfer and the final argument therefore apply without further changes.
+\end{proof}
+
+\section{Other ideals and remaining questions}\label{sec:limits}
+
+A countably generated proper ideal $\mathcal I$ on $\omega$ containing $\fin$ admits an increasing cofinal sequence $(G_n)$ with union $\omega$. The non-empty successive differences, including $G_0$ if non-empty, form a partition $(M_i)$ into infinitely many pieces. A set is in $\mathcal I$ precisely when it meets only finitely many pieces. Thus Theorem~\ref{thm:boolean}(ii) yields
+\[
+ \Pow(\omega)/\mathcal I\cong\prod_{i<\omega}\Pow(M_i)/\fin
+ \not\cong\Pow(\omega_1)/\fin .
+\]
+The same conclusion holds for the Fubini product $\fin\otimes\fin$, the ideal of sets in $\omega\times\omega$ with only finitely many infinite vertical sections. Indeed, taking the class of each vertical section gives
+\[
+ \Pow(\omega\times\omega)/(\fin\otimes\fin)\cong
+ \bigl(\Pow(\omega)/\fin\bigr)^\omega/\fin ,
+\]
+and Proposition~\ref{prop:repeat} applies to constant families.
+
+The index set and the coefficient algebra behave differently. Under the continuum hypothesis we have
+\[
+ \Pow(\omega)^\omega/\fin\cong\Pow(\omega)/\fin,
+ \qquad \Q_\omega(\ell_\infty)\cong Q_\omega,
+\]
+the second isomorphism being an isometric algebra isomorphism by Stone duality. This is an instance of Parovi\v{c}enko's theorem \cite{P}, since $\Pow(\omega)^\omega/\fin$ is the clopen algebra of the remainder of the $\sigma$-compact, locally compact, non-compact, zero-dimensional space $\omega\times\beta\omega$, which has weight $\cnt$. For related results on reduced products see \cite{G}.
+
+For arbitrary ideals, cardinal arithmetic alone decides whether the following example exists.
+
+\begin{proposition}\label{prop:limits}
+The following are equivalent.
+\begin{enumerate}
+\item $2^{\aleph_0}=2^{\aleph_1}$.
+\item Some ideal $\mathcal I\supseteq\fin$ on $\omega$ satisfies $\Pow(\omega)/\mathcal I\cong\Pow(\omega_1)/\fin$.
+\item There is a closed ideal $J\supseteq c_0$ of $\ell_\infty$ such that $\ell_\infty/J$ and $Q_{\omega_1}$ are isometrically isomorphic as algebras.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Assume (i). The algebra $\Pow(\omega)/\fin$ contains an independent family of size $\cnt$ \cite{H}. Its generated subalgebra is free, so it admits a homomorphism onto $\Pow(\omega_1)$, which has size $\cnt$. By completeness of the latter algebra, Sikorski's extension theorem \cite{Sik} extends this map to $\Pow(\omega)/\fin$. Composing with the quotient maps at both ends and taking the kernel gives~(ii).
+
+By Stone duality, (ii) gives a closed embedding of $\omega_1^*$ into $\omega^*$. Restriction to this subspace maps $C(\omega^*)$ onto $C(\omega_1^*)$ and induces an isometry on the quotient by its kernel, by norm-preserving extension as in Section~\ref{subsec:stone}. Taking the inverse image of the kernel in $\ell_\infty$ gives~(iii).
+
+Finally, $|\ell_\infty|=\cnt$, whereas the idempotents of $Q_{\omega_1}$ alone have cardinality $2^{\aleph_1}$. Thus (iii) implies~(i).
+\end{proof}
+
+\begin{question}
+Does $\mathsf{ZFC}$ rule out a bounded linear isomorphism between $Q_\omega$ and $Q_{\omega_1}$?
+\end{question}
+
+Any such isomorphism would have distortion at least $3$, the bounding number would be $\aleph_1$, and there would be a $Q$-set of size $\aleph_1$. Neither the isomorphism nor its inverse could be approximated in norm by sums of liftable and weakly compact operators.
+
+The two set-theoretic requirements are compatible. Chodounsk\'y \cite{Ch} constructed a model with $\mathfrak d=\aleph_1$ and a strong $Q$-sequence $\mathcal A$ of size $\aleph_1$. Then $\mathfrak b=\aleph_1$. Moreover, for every $\mathcal B\subseteq\mathcal A$ there is $P\subseteq\omega$ such that $A\setminus P$ is finite for $A\in\mathcal B$ and $A\cap P$ is finite for $A\in\mathcal A\setminus\mathcal B$. Indeed, apply the defining uniformisation property to the choices $A$ and $\varnothing$, respectively. Thus $\mathcal B=\{A\in\mathcal A:A\subseteq^*P\}$ is relatively $F_\sigma$ in $\mathcal A\subseteq 2^\omega$. Theorems~\ref{thm:linear}(i) and~\ref{thm:complemented} therefore leave this case undecided.
+
+\begin{question}
+Can a unital Banach algebra $A$ have $\Q_\omega(A)$ and $\Q_{\omega_1}(A)$ isomorphic as rings in some model of $\mathsf{ZFC}$?
+\end{question}
+
+\begin{question}
+Can $\Pow(\omega)/\mathcal I$ be isomorphic to $\Pow(\omega_1)/\fin$ for a proper analytic ideal $\mathcal I$ on $\omega$ containing $\fin$?
+\end{question}
+
+\subsection*{Formal verification}
+The \href{https://github.com/tomaszkania/katowice-problem}{accompanying Lean files} verify two special cases by an earlier separation argument. They use maps on representatives which, modulo small supports, preserve and reflect order and are surjective.
+\begin{itemize}[leftmargin=1.6em]
+\item \texttt{KatBA.lean} proves \texttt{KatowiceBA.not\_iso}, Theorem~\ref{thm:core} with a countable order-dense set in each factor on the smaller side.
+\item \texttt{KatGen.lean} proves \texttt{KatowiceGen.not\_quotIso} for power set factors on $\theta$ and $\theta^+$ as in Remark~\ref{rem:theta}, with at most $\theta$ points in total on the smaller side and arbitrary non-empty fibres on the larger side.
+\end{itemize}
+With Lean and Mathlib 4.30.0 both proofs use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The formalisation excludes the general linked and power set cases, the reduction in Section~\ref{subsec:reduction} and the analytic results.
+
+\subsection*{Use of AI and author responsibility}
+Section~\ref{sec:bool} builds on the proof obtained by Rodrigues with Astra~6.3 \cite{Rod}. In the present work, Claude (Anthropic) assisted with the first draft, the initial extensions and the Lean files. ChatGPT (OpenAI) assisted with revising the text, developing and checking the arguments for linked families, power set factors and linear operators, and updating and testing the Lean files. The author selected the results, edited the manuscript and takes full responsibility for the proofs and their presentation.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{A} D.~Amir, On isomorphisms of continuous function spaces, \emph{Israel J. Math.} \textbf{3} (1965), 205--210.
+\bibitem{BF} B.~Balcar and R.~Frankiewicz, To distinguish topologically the spaces $m^*$. II, \emph{Bull. Acad. Polon. Sci. S\'er. Sci. Math. Astronom. Phys.} \textbf{26} (1978), 521--523.
+\bibitem{C} M.~Cambern, On isomorphisms with small bound, \emph{Proc. Amer. Math. Soc.} \textbf{18} (1967), 1062--1066.
+\bibitem{Ch} D.~Chodounsk\'y, Strong-$Q$-sequences and small $\mathfrak d$, \emph{Topology Appl.} \textbf{159} (2012), 2942--2946.
+\bibitem{CDHV} D.~Chodounsk\'y, A.~Dow, K.~P.~Hart and H.~de~Vries, The Katowice problem and autohomeomorphisms of $\omega_0^*$, \emph{Topology Appl.} \textbf{213} (2016), 230--237.
+\bibitem{DH} M.~Daws and B.~Horv\'ath, Ring-theoretic (in)finiteness in reduced products of Banach algebras, \emph{Canad. J. Math.} \textbf{73} (2021), 1423--1458.
+\bibitem{FGVV} I.~Farah, S.~Ghasemi, A.~Vaccaro and A.~Vignati, Corona rigidity, \emph{Bull. Symbolic Logic} \textbf{31} (2025), 195--287.
+\bibitem{F} R.~Frankiewicz, To distinguish topologically the space $m^*$, \emph{Bull. Acad. Polon. Sci. S\'er. Sci. Math. Astronom. Phys.} \textbf{25} (1977), 891--893.
+\bibitem{G} S.~Ghasemi, Reduced products of metric structures: a metric Feferman--Vaught theorem, \emph{J. Symbolic Logic} \textbf{81} (2016), 856--875.
+\bibitem{Hart} K.~P.~Hart, The Katowice problem for analysts, in \emph{Positivity and Noncommutative Analysis}, Trends in Mathematics, Birkh\"auser, Cham, 2019, 249--255.
+\bibitem{H} F.~Hausdorff, \"Uber zwei S\"atze von G.~Fichtenholz und L.~Kantorovitch, \emph{Studia Math.} \textbf{6} (1936), 18--19.
+\bibitem{KR} P.~Koszmider and C.~Rodr\'iguez-Porras, On automorphisms of the Banach space $\ell_\infty/c_0$, \emph{Fund. Math.} \textbf{235} (2016), 49--99.
+\bibitem{M2} M.~Mathieu, Elementary operators on prime $C^*$-algebras. I, \emph{Math. Ann.} \textbf{284} (1989), 223--244.
+\bibitem{M1} M.~Mathieu, Rings of quotients of ultraprime Banach algebras, with applications to elementary operators, \emph{Proc. Centre Math. Anal. Austral. Nat. Univ.} \textbf{21} (1989), 297--317.
+\bibitem{P} I.~I.~Parovi\v{c}enko, On a universal bicompactum of weight $\aleph$, \emph{Dokl. Akad. Nauk SSSR} \textbf{150} (1963), 36--39 (Russian).
+\bibitem{Phil} R.~S.~Phillips, On linear transformations, \emph{Trans. Amer. Math. Soc.} \textbf{48} (1940), 516--541.
+\bibitem{Rod} V.~de~Oliveira~Rodrigues, The Katowice problem for discrete spaces, 2026. \href{https://topologybyexample.com/lean/Theorems/Katowice.html}{Lean formalisation} in D.~R.~MacIver's \emph{Topology by Example}.
+\bibitem{Ros} H.~P.~Rosenthal, On relatively disjoint families of measures, with some applications to Banach space theory, \emph{Studia Math.} \textbf{37} (1970), 13--36. Correction, ibid., 311--313.
+\bibitem{Sik} R.~Sikorski, A theorem on extensions of homomorphisms, \emph{Ann. Soc. Polon. Math.} \textbf{21} (1948), 332--335.
+\end{thebibliography}
+\end{document}
